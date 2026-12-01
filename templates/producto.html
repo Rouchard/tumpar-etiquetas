@@ -107,12 +107,13 @@
             </div>
             {% endif %}
 
-            {% if item.en_promo_excel %}
+            {# Banner de la hoja "promo" (comentado, no eliminado: se reutiliza en ~1 semana): #}
+            {# {% if item.en_promo_excel %}
             <div class="promo-banner">
                 <img src="/static/klipen_20/klipen_days_izquierda.png" class="promo-img left">
                 <img src="/static/klipen_20/klipen_days_derecha.png" class="promo-img right">
             </div>
-            {% endif %}
+            {% endif %} #}
 
             {# Banner anterior de la hoja "promo" (comentado, no eliminado, por si se reutiliza): #}
             {# {% if item.en_promo_excel %}
@@ -131,9 +132,10 @@
             {% set en_promo = item.promo and item.promo|trim|upper == "PROMO SEPTIEMBRE" %}
             {% set en_descontinuado = item.status and item.status|trim|upper == "PRODUCTO DESCONTINUADO" and not item.precios_iguales %}
 
-            {# Condición anterior (comentada, no eliminada, por si se vuelve a usar): #}
+            {# Condiciones anteriores (comentadas, no eliminadas, por si se vuelven a usar): #}
             {# {% if item.con_descuento == "SI" or en_promo %} #}
-            {% if en_descontinuado or en_promo or item.en_promo_excel %}
+            {# {% if en_descontinuado or en_promo or item.en_promo_excel %} #}
+            {% if en_descontinuado or en_promo %}
 
                 {% if item.unidad == "CAJA" %}
                     <h2><p class="text-white"><strong>Precio Antes M2:</strong>
