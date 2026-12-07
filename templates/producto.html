@@ -13,31 +13,64 @@
         }
         .card {
             background-color: #111;
-            border: none;
+            border: 7px solid transparent;
             border-radius: 25px;
-            position: relative; 
-            overflow: hidden;   
+            position: relative;
+            overflow: hidden;
+            background-image: linear-gradient(#111, #111), repeating-linear-gradient(45deg, #c0392b 0 10px, #ffffff 10px 20px);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
         }
         .card * {
             position: relative;
             z-index: 1;
-        }       
+        }
+
+        /* Nieve cayendo de fondo (decorativo, no interfiere con el contenido) */
+        .snowflakes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+        .snowflake {
+            position: absolute;
+            top: -10%;
+            color: #fff;
+            opacity: 0.75;
+            animation-name: snowfall, snowsway;
+            animation-timing-function: linear, ease-in-out;
+            animation-iteration-count: infinite, infinite;
+        }
+        @keyframes snowfall {
+            0%   { transform: translateY(-10vh); }
+            100% { transform: translateY(110vh); }
+        }
+        @keyframes snowsway {
+            0%, 100% { margin-left: 0; }
+            50%      { margin-left: 25px; }
+        }
         .logo {
             max-height: 150px;
         }
         .titulo {
             font-weight: 600;
             font-size: 1.5rem;
-            border-bottom: 1px solid #333;
+            border-bottom: 2px solid transparent;
+            border-image: repeating-linear-gradient(45deg, #c0392b 0 6px, #ffffff 6px 12px) 1;
             padding-bottom: 0.5rem;
             margin-bottom: 1rem;
         }
+
         .promo-banner {
-            background: linear-gradient(135deg, #000000, #1a1a1a);
             border-radius: 10px;
             margin-bottom: 1rem;
 
-            height: 58px;              /* controla el grosor total del banner */
+            height: 70px;              /* controla el grosor total del banner */
             padding: 3px 12px;         /* poco espacio interno */
 
             display: flex;
@@ -45,14 +78,17 @@
             justify-content: center;
             gap: 10px;
 
-            border: 2px solid #ffffff;
+            border: 6px solid transparent;
+            background-image: linear-gradient(135deg, #000000, #1a1a1a), repeating-linear-gradient(45deg, #c0392b 0 10px, #ffffff 10px 20px);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
             box-shadow: 0 6px 18px rgba(0,0,0,0.6);
 
             overflow: hidden;
         }
 
         .promo-banner.casacor {
-            height: 52px;
+            height: 64px;
         }
 
         .promo-banner.casacor .promo-img {
@@ -78,6 +114,11 @@
  </style>
 </head>
 <body>
+    <div class="snowflakes" aria-hidden="true">
+        {% for i in range(20) %}
+        <div class="snowflake" style="left: {{ (i * 53) % 100 }}%; font-size: {{ 10 + (i % 5) * 4 }}px; animation-duration: {{ 9 + (i % 7) }}s, {{ 3 + (i % 4) }}s; animation-delay: {{ (i * 0.6) % 10 }}s, {{ (i * 0.4) % 5 }}s;">❄</div>
+        {% endfor %}
+    </div>
     <div class="container py-6">
         <div class="text-center mb-7">
             <img src="/static/logo_tumpar.png" alt="Tumpar LTDA" class="logo">
@@ -107,7 +148,13 @@
             </div>
             {% endif %}
 
-            {# Banner de la hoja "promo" (comentado, no eliminado: se reutiliza en ~1 semana): #}
+            {% if item.en_promo_excel %}
+            <div class="promo-banner">
+                <img src="/static/christmas_sale/christmas_sale.png" class="promo-img">
+            </div>
+            {% endif %}
+
+            {# Banner de Klipen Days (comentado, no eliminado, por si se reutiliza): #}
             {# {% if item.en_promo_excel %}
             <div class="promo-banner">
                 <img src="/static/klipen_20/klipen_days_izquierda.png" class="promo-img left">
@@ -132,10 +179,9 @@
             {% set en_promo = item.promo and item.promo|trim|upper == "PROMO SEPTIEMBRE" %}
             {% set en_descontinuado = item.status and item.status|trim|upper == "PRODUCTO DESCONTINUADO" and not item.precios_iguales %}
 
-            {# Condiciones anteriores (comentadas, no eliminadas, por si se vuelven a usar): #}
+            {# Condición anterior (comentada, no eliminada, por si se vuelve a usar): #}
             {# {% if item.con_descuento == "SI" or en_promo %} #}
-            {# {% if en_descontinuado or en_promo or item.en_promo_excel %} #}
-            {% if en_descontinuado or en_promo %}
+            {% if en_descontinuado or en_promo or item.en_promo_excel %}
 
                 {% if item.unidad == "CAJA" %}
                     <h2><p class="text-white"><strong>Precio Antes M2:</strong>
